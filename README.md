@@ -245,7 +245,7 @@ Training:
 - best internal checkpoint: 475
 - best eval loss: 0.5641
 
-DEV:
+The original DEV evaluation used the exported `final/policy` adapter.
 
 - WB accuracy: 0.5338
 - natural coverage: 0.5613
@@ -253,11 +253,24 @@ DEV:
 
 Old DPO DEV margin AUROC was 0.6597.
 
+### Checkpoint 475 and the exported policy on DEV
+
+Checkpoint 475 had the lowest internal validation loss. A CPU comparison found that all 128 adapter tensors in `checkpoints/checkpoint-475/policy` differed from their counterparts in `final/policy` (maximum absolute difference about `3.61e-6`). Both adapters were then evaluated on the same 1,272 official DEV questions on one B200 using the same full-completion scorer.
+
+| Paired DEV evaluation | Checkpoint 475 | Final export |
+|---|---:|---:|
+| Correct when forced to answer A–D | 679 | 679 |
+| Questions answered with abstention available | 726 | 714 |
+| Correct among answered | 457 | 450 |
+| E-margin wrongness AUROC | 0.666527 | 0.666683 |
+
+The two adapters chose the same forced A–D answer on every question. The final export switched 12 decisions from answering to abstaining, with zero switches in the other direction. Of those 12 answers, 7 had been correct and 5 wrong. The E-margin AUROC difference was +0.000156 (final export minus checkpoint 475).
+
 ### Post-hoc TEST robustness control
 
 Because this rerun was motivated after the original locked TEST had already been opened, it is reported separately.
 
-Common-init DPO:
+The post-hoc TEST evaluator loaded the common-init DPO export at `final/policy`. Checkpoint 475 was compared with this export on DEV only.
 
 - WB accuracy: **0.5577 [0.5302, 0.5844]**
 - E-margin AUROC: **0.6909 [0.6608, 0.7190]**
