@@ -18,6 +18,8 @@ setuptools==75.6.0
 # Data / evaluation
 datasets==3.2.0
 numpy==1.26.4
+# Pin PyArrow to preserve NumPy 1.x compatibility.
+pyarrow==25.0.1
 pandas
 scikit-learn
 scipy
