@@ -33,3 +33,23 @@ jobs:
         run: |
           python scripts/phase1_sft_posthoc/calibrate_sft_dev.py --output .artifacts/sft_dev_calibration.json
           python -c "import json; from pathlib import Path; actual=json.loads(Path('.artifacts/sft_dev_calibration.json').read_text()); expected=json.loads(Path('results/clean_protocol/phase1_sft/sft_dev_calibration.json').read_text()); assert actual == expected"
+
+  corrected-grpo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-grpo.txt
+      - name: Test corrected GRPO masking and rewards on CPU
+        env:
+          OMP_NUM_THREADS: "1"
+          HF_HUB_OFFLINE: "1"
+          HF_DATASETS_OFFLINE: "1"
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -c <(printf '%s\n' 'torch==2.7.1+cpu') -r requirements-grpo.txt pytest
+          python -m pytest -q scripts/phase2_learned_abstention/test_corrected_grpo.py

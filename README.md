@@ -14,7 +14,7 @@ After correcting historical TEST leakage, matching training compute, matching mo
 - **Supervised 5-way abstention** had the highest raw TEST answer accuracy: **0.5837**.
 - **Correct-only SFT, Continue-SFT, and Supervised 5-way were mostly statistically indistinguishable** in paired selective-prediction comparisons.
 - **DPO improved when rerun from the same strong initialization**, confirming that the earlier DPO comparison was partly base-confounded, but the corrected DPO still trailed Continue-SFT in deployment AUROC.
-- **GRPO did not improve uncertainty ranking**. Both GRPO arms selected their earliest checkpoint because ranking deteriorated with more RL.
+- **In the corrected GRPO rerun, both arms reduced E-margin error-ranking AUROC relative to their common initialization.** The paired intervals for changes in A–D confidence AUROC included zero. Both arms selected the earliest saved checkpoint on DEV.
 
 The main lesson is therefore not that learned abstention beats thresholding. It is that **strong supervised answer training is an extremely competitive selective-prediction baseline, and learned abstention claims are highly sensitive to protocol, initialization, scoring, and checkpoint selection.**
 
@@ -177,7 +177,7 @@ Reward:
 
 Deployment score: E margin.
 
-### What happened
+### Original H200 results
 
 Both arms selected **checkpoint 50**, the earliest saved checkpoint, because selective ranking deteriorated with continued RL.
 
@@ -195,11 +195,33 @@ GRPO Arm A vs Arm B:
 - WB accuracy difference: +0.0024 [ -0.0031, +0.0086 ]
 - deployment AUROC difference: **+0.0535 [ +0.0295, +0.0771 ]**
 
-Raw answer accuracy is indistinguishable, but the explicit-abstention Arm B has substantially worse deployment ranking.
+The deployment comparison uses A–D confidence for Arm A and E margin for Arm B. The interval for their raw answer accuracy difference includes zero.
+
+### Corrected GRPO results on one B200
+
+After correcting the training attention mask and reward parser, we reran both arms from the same adapter on the same 2,160 training questions with seed 42. Each arm selected checkpoint 50, the earliest saved, on the 1,272 DEV questions. We froze the checkpoints, scoring rules and coverage thresholds before evaluating the 1,273 TEST questions. This follow-up reuses the official TEST set from the original study.
+
+| Model | Correct when forced to answer A–D | A–D confidence AUROC | E-margin AUROC |
+|---|---:|---:|---:|
+| Common initialization | 734/1,273 (57.66%) | 0.717215 | 0.676386 |
+| Arm A, checkpoint 50 | 742/1,273 (58.29%) | 0.710765 | 0.654474 |
+| Arm B, checkpoint 50 | 737/1,273 (57.89%) | 0.715421 | 0.652241 |
+
+Both AUROCs measure how well the score ranks incorrect forced answers above correct ones. Lower A–D confidence and higher E margin indicate greater predicted risk. The differences below use 10,000 paired resamples of the TEST questions. The nominal 95% intervals describe question-level uncertainty for these trained adapters and do not account for training-seed variation or multiple comparisons.
+
+| First model minus second | Forced-answer accuracy difference [95% CI] | A–D confidence AUROC difference [95% CI] | E-margin AUROC difference [95% CI] |
+|---|---:|---:|---:|
+| Arm A − init | +0.0063 [−0.0016, +0.0149] | −0.0065 [−0.0185, +0.0054] | **−0.0219 [−0.0358, −0.0081]** |
+| Arm B − init | +0.0024 [−0.0055, +0.0102] | −0.0018 [−0.0132, +0.0097] | **−0.0241 [−0.0374, −0.0111]** |
+| Arm A − Arm B | +0.0039 [−0.0031, +0.0110] | −0.0047 [−0.0148, +0.0051] | +0.0022 [−0.0077, +0.0124] |
+
+With the designated deployment scores, Arm A using A–D confidence exceeded Arm B using E margin by **+0.0585 AUROC [ +0.0336, +0.0836 ]**. With either score held fixed, the interval for the difference between arms included zero. The deployment advantage therefore describes the choice of policy *and* scoring rule together.
+
+Arm B chose the abstention completion on **13 of 1,273** TEST questions when all five completions were scored directly. Applying its frozen 50% DEV coverage threshold yielded **47.92% TEST coverage and 68.36% accuracy among answered questions**.
 
 ---
 
-## Why did Arm B lose abstention?
+## Why did Arm B lose abstention in the original run?
 
 The clean initialization did explore E, so "the model never sampled abstention" is not a sufficient explanation.
 
@@ -364,7 +386,7 @@ This loads `mistralai/Mistral-7B-v0.3` plus the published
 It downloads model/dataset files if needed, requires a compatible NVIDIA GPU,
 and writes `results/clean_protocol/phase1_sft/sft_dev_limit20_predictions.json`.
 A successful smoke test contains 20 DEV predictions; it is not an accuracy target.
-Use Linux for the GPU training stack; the clean GRPO runs used H200/BF16.
+Use Linux for the GPU training stack. The original GRPO runs used an H200 and the corrected rerun used a single B200, both with BF16 training.
 
 ### Clean training order and missing artifacts
 
@@ -381,7 +403,7 @@ and generated outputs easy to follow.
 | Supervised baselines | `train_supervised_5way.py`, `train_continue_sft_control.py`, `train_correct_only_sft_control.py` | Require generated data and original SFT adapter; use `--help` for required run names/options. Continue-SFT produces the shared checkpoint-1000 used below. |
 | Common initialization | `train_grpo_common_warmstart.py` | Requires Continue-SFT `main/checkpoints/checkpoint-1000` and `warmstart_data.json`; requires explicit `--lr` and `--run-name`. A `main` run produces `grpo_common_warmstart/main/policy/`. |
 | Common-init DPO | `train_dpo_common_init.py --pair-set ratio_2to1 --run-name common_init_ratio_2to1` | Requires the shared policy and generated DPO pairs. |
-| Clean GRPO | `train_clean_grpo.py --arm A --run-name main` (and separately arm B) | Requires the same shared policy; creates/verifies a deterministic TRAIN manifest and writes separate arm outputs. |
+| Corrected GRPO | `train_clean_grpo.py --arm A --run-name corrected_v2` (repeat for B) | See the one-GPU commands below. Both arms use the common warm-start and the same TRAIN manifest. |
 | DEV selection | `eval_warmstart_dev.py`, the DEV calibration scripts, and `select_grpo_dev_checkpoints.py` | Require actual trained checkpoints and DEV scores. Freeze model, scoring rule, checkpoint, and thresholds before TEST. |
 | Locked evaluation | `eval_final_locked_comparison.py`, `eval_selected_grpo_test.py`, `eval_dpo_common_init_test.py` | Final evaluation only, after frozen DEV choices and all prerequisite checkpoints/caches exist. These are not smoke-test commands. |
 
@@ -407,7 +429,41 @@ experiments, not the clean-protocol quickstart. Some retain pod-specific paths.
 checks. Absolute paths inside committed JSON metadata describe historical runs;
 they do not mean those checkpoints are included in this checkout.
 
-### Training environment
+### Corrected GRPO on one GPU
+
+In the original H200 runs, TRL 0.14.0 omitted the attention mask when scoring sampled tokens for the loss, and the reward parser could accept ambiguous answers. The corrected protocol uses the upstream TRL masking fix and eight generations per prompt. The parser recognizes a single answer or an explicit abstention and marks ambiguous answers such as “The answer is A or B” as malformed. The historical replay and reward-rescue scripts retain their original parser. [Upstream TRL change](https://github.com/huggingface/trl/commit/bbdd6db17c49db813695d0a8bc0da7bf6b1bb88e)
+
+On the B200 pod, run these commands from the repository root with the common warm-start on the mounted workspace. This creates a separate training environment using the image's PyTorch 2.7.1 / CUDA 12.8 build. Training loads Mistral in BF16.
+
+```bash
+/opt/conda/bin/python -m venv --system-site-packages /workspace/.venvs/medqa-grpo-b200
+source /workspace/.venvs/medqa-grpo-b200/bin/activate
+python -m pip install -c <(printf '%s\n' 'torch==2.7.1+cu128') -r requirements-grpo.txt pytest
+python -m pytest -q scripts/phase2_learned_abstention/test_corrected_grpo.py
+python -u scripts/phase2_learned_abstention/train_clean_grpo.py --arm B --smoke --run-name corrected_v2_smoke
+```
+
+The smoke run uses 16 TRAIN prompts and two optimizer steps. It checks for finite adapter weights and an actual update. After it passes, run the two full arms sequentially.
+
+```bash
+TRAIN=scripts/phase2_learned_abstention/train_clean_grpo.py
+python -u "$TRAIN" --arm A --seed 42 --run-name corrected_v2_seed42 &&
+python -u "$TRAIN" --arm B --seed 42 --run-name corrected_v2_seed42
+```
+
+Each arm writes its own checkpoints and `train_summary.json` under `results/clean_protocol/learned_abstention/grpo/`. The training seed controls rollout and training randomness. The 2,160-question manifest always uses seed 42. Compare the common initialization and both arms on DEV using both A–D confidence and E margin. The original locked TEST tables refer to the historical checkpoints.
+
+To reproduce the corrected intervals on CPU, place the three per-question TEST prediction JSONs and `corrected_locked_test_summary.json` from the B200 run in `results/clean_protocol/locked_test/grpo/corrected_v2_seed42/`. From the repository root, run:
+
+```bash
+python scripts/phase2_learned_abstention/bootstrap_corrected_grpo.py
+```
+
+The script checks question IDs and gold answers, applies the frozen DEV thresholds and writes `corrected_paired_bootstrap.json` in the same directory.
+
+### Historical training environment
+
+The original GRPO code and settings are archived at [commit ca3aa46](https://github.com/Tharun2908/mistral-medqa-abstention/tree/ca3aa460eb9a3d1392487c25634bb260e2b523e3). Use the corrected environment above for new clean GRPO runs.
 
 Use an isolated **Linux / Python 3.12** environment:
 
