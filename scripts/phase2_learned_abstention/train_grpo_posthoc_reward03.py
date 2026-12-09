@@ -63,7 +63,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.common.medqa_data import load_medqa
-from scripts.phase2_learned_abstention.grpo_completion_parser import (
+# This historical follow-up uses the parser from the original locked experiment.
+from scripts.phase2_learned_abstention.grpo_completion_parser_v1 import (
     classify_completion,
 )
 

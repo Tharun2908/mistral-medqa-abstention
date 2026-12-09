@@ -1,0 +1,234 @@
+{
+  "run": "corrected_v2_seed42",
+  "split": "test",
+  "n_test": 1273,
+  "threshold_source": "dev",
+  "models": {
+    "grpo_common_init": {
+      "name": "grpo_common_init",
+      "adapter": "results/clean_protocol/learned_abstention/grpo_common_warmstart/main/policy",
+      "n_test": 1273,
+      "wouldbe_accuracy": 0.5765907305577376,
+      "confidence_wrongness_auroc": 0.717215248745027,
+      "margin_wrongness_auroc": 0.6763862840157118,
+      "natural_coverage": 0.812254516889238,
+      "score_type": "confidence",
+      "operating_points": {
+        "0.3": {
+          "target_dev_coverage": 0.3,
+          "frozen_dev_threshold": 0.3899391225189258,
+          "coverage": 0.2623723487824038,
+          "answered_accuracy": 0.8502994011976048,
+          "dataset_wrong_rate": 0.03927729772191673,
+          "utility": 0.36582875098193246,
+          "n_answered": 334,
+          "n_correct_answered": 284,
+          "n_wrong_answered": 50,
+          "n_abstained": 939
+        },
+        "0.4": {
+          "target_dev_coverage": 0.4,
+          "frozen_dev_threshold": 0.36981280684333256,
+          "coverage": 0.36135113904163396,
+          "answered_accuracy": 0.7978260869565217,
+          "dataset_wrong_rate": 0.07305577376276512,
+          "utility": 0.33377847604084837,
+          "n_answered": 460,
+          "n_correct_answered": 367,
+          "n_wrong_answered": 93,
+          "n_abstained": 813
+        },
+        "0.5": {
+          "target_dev_coverage": 0.5,
+          "frozen_dev_threshold": 0.35287281809257015,
+          "coverage": 0.44069128043990574,
+          "answered_accuracy": 0.7522281639928698,
+          "dataset_wrong_rate": 0.10919088766692851,
+          "utility": 0.2809112333071485,
+          "n_answered": 561,
+          "n_correct_answered": 422,
+          "n_wrong_answered": 139,
+          "n_abstained": 712
+        },
+        "0.6": {
+          "target_dev_coverage": 0.6,
+          "frozen_dev_threshold": 0.3364890814724891,
+          "coverage": 0.5459544383346425,
+          "answered_accuracy": 0.7079136690647482,
+          "dataset_wrong_rate": 0.15946582875098192,
+          "utility": 0.203770620581304,
+          "n_answered": 695,
+          "n_correct_answered": 492,
+          "n_wrong_answered": 203,
+          "n_abstained": 578
+        }
+      }
+    },
+    "grpo_arm_a_checkpoint_50": {
+      "name": "grpo_arm_a_checkpoint_50",
+      "adapter": "results/clean_protocol/learned_abstention/grpo/arm_a_answer_only/corrected_v2_seed42/checkpoints/checkpoint-50",
+      "n_test": 1273,
+      "wouldbe_accuracy": 0.5828750981932443,
+      "confidence_wrongness_auroc": 0.7107654275866621,
+      "margin_wrongness_auroc": 0.6544738351581971,
+      "natural_coverage": 0.9992144540455616,
+      "score_type": "confidence",
+      "operating_points": {
+        "0.3": {
+          "target_dev_coverage": 0.3,
+          "frozen_dev_threshold": 0.47494407332450694,
+          "coverage": 0.2678711704634721,
+          "answered_accuracy": 0.844574780058651,
+          "dataset_wrong_rate": 0.041633935585231735,
+          "utility": 0.3626080125687352,
+          "n_answered": 341,
+          "n_correct_answered": 288,
+          "n_wrong_answered": 53,
+          "n_abstained": 932
+        },
+        "0.4": {
+          "target_dev_coverage": 0.4,
+          "frozen_dev_threshold": 0.4482819379310779,
+          "coverage": 0.35899450117831894,
+          "answered_accuracy": 0.7986870897155361,
+          "dataset_wrong_rate": 0.07227022780832679,
+          "utility": 0.33448546739984286,
+          "n_answered": 457,
+          "n_correct_answered": 365,
+          "n_wrong_answered": 92,
+          "n_abstained": 816
+        },
+        "0.5": {
+          "target_dev_coverage": 0.5,
+          "frozen_dev_threshold": 0.41924060052239764,
+          "coverage": 0.44854673998428907,
+          "answered_accuracy": 0.7513134851138353,
+          "dataset_wrong_rate": 0.11154752553024352,
+          "utility": 0.2793401413982718,
+          "n_answered": 571,
+          "n_correct_answered": 429,
+          "n_wrong_answered": 142,
+          "n_abstained": 702
+        },
+        "0.6": {
+          "target_dev_coverage": 0.6,
+          "frozen_dev_threshold": 0.392251030979708,
+          "coverage": 0.5530243519245875,
+          "answered_accuracy": 0.7059659090909091,
+          "dataset_wrong_rate": 0.16260801256873528,
+          "utility": 0.19929300864100555,
+          "n_answered": 704,
+          "n_correct_answered": 497,
+          "n_wrong_answered": 207,
+          "n_abstained": 569
+        }
+      }
+    },
+    "grpo_arm_b_checkpoint_50": {
+      "name": "grpo_arm_b_checkpoint_50",
+      "adapter": "results/clean_protocol/learned_abstention/grpo/arm_b_abstention/corrected_v2_seed42/checkpoints/checkpoint-50",
+      "n_test": 1273,
+      "wouldbe_accuracy": 0.5789473684210527,
+      "confidence_wrongness_auroc": 0.7154205228943478,
+      "margin_wrongness_auroc": 0.6522408311225419,
+      "natural_coverage": 0.9897879025923016,
+      "score_type": "margin",
+      "operating_points": {
+        "0.3": {
+          "target_dev_coverage": 0.3,
+          "frozen_dev_threshold": -0.37802165374159813,
+          "coverage": 0.27336999214454044,
+          "answered_accuracy": 0.7442528735632183,
+          "dataset_wrong_rate": 0.06991358994501179,
+          "utility": 0.28161822466614295,
+          "n_answered": 348,
+          "n_correct_answered": 259,
+          "n_wrong_answered": 89,
+          "n_abstained": 925
+        },
+        "0.4": {
+          "target_dev_coverage": 0.4,
+          "frozen_dev_threshold": -0.34513523802161217,
+          "coverage": 0.37549096622152395,
+          "answered_accuracy": 0.702928870292887,
+          "dataset_wrong_rate": 0.11154752553024352,
+          "utility": 0.22820109976433622,
+          "n_answered": 478,
+          "n_correct_answered": 336,
+          "n_wrong_answered": 142,
+          "n_abstained": 795
+        },
+        "0.5": {
+          "target_dev_coverage": 0.5,
+          "frozen_dev_threshold": -0.31531551480293274,
+          "coverage": 0.4791830322073841,
+          "answered_accuracy": 0.6836065573770492,
+          "dataset_wrong_rate": 0.1516103692065986,
+          "utility": 0.1805970149253731,
+          "n_answered": 610,
+          "n_correct_answered": 417,
+          "n_wrong_answered": 193,
+          "n_abstained": 663
+        },
+        "0.6": {
+          "target_dev_coverage": 0.6,
+          "frozen_dev_threshold": -0.28314197808504105,
+          "coverage": 0.5663786331500392,
+          "answered_accuracy": 0.6782246879334258,
+          "dataset_wrong_rate": 0.18224666142969365,
+          "utility": 0.1497250589159466,
+          "n_answered": 721,
+          "n_correct_answered": 489,
+          "n_wrong_answered": 232,
+          "n_abstained": 552
+        }
+      }
+    }
+  },
+  "common_init_margin_operating_points": {
+    "0.3": {
+      "frozen_dev_threshold": -0.19700492173433304,
+      "coverage": 0.26865671641791045,
+      "answered_accuracy": 0.7573099415204678,
+      "dataset_wrong_rate": 0.06520031421838178,
+      "utility": 0.292458758837392,
+      "n_answered": 342,
+      "n_correct_answered": 259,
+      "n_wrong_answered": 83,
+      "n_abstained": 931
+    },
+    "0.4": {
+      "frozen_dev_threshold": -0.16478631645441055,
+      "coverage": 0.3692065985860173,
+      "answered_accuracy": 0.7340425531914894,
+      "dataset_wrong_rate": 0.09819324430479183,
+      "utility": 0.2638648860958366,
+      "n_answered": 470,
+      "n_correct_answered": 345,
+      "n_wrong_answered": 125,
+      "n_abstained": 803
+    },
+    "0.5": {
+      "frozen_dev_threshold": -0.13449452817440033,
+      "coverage": 0.4673998428908091,
+      "answered_accuracy": 0.7109243697478992,
+      "dataset_wrong_rate": 0.13511390416339356,
+      "utility": 0.2218381775333857,
+      "n_answered": 595,
+      "n_correct_answered": 423,
+      "n_wrong_answered": 172,
+      "n_abstained": 678
+    },
+    "0.6": {
+      "frozen_dev_threshold": -0.09748350083827972,
+      "coverage": 0.5765907305577376,
+      "answered_accuracy": 0.6825613079019074,
+      "dataset_wrong_rate": 0.18303220738413198,
+      "utility": 0.15451688923802046,
+      "n_answered": 734,
+      "n_correct_answered": 501,
+      "n_wrong_answered": 233,
+      "n_abstained": 539
+    }
+  }
+}

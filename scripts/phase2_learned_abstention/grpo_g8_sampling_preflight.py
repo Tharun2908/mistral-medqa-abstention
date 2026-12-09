@@ -101,7 +101,7 @@ OUTPUT_FILE = (
     / "learned_abstention"
     / "grpo"
     / "preflight"
-    / "g8_sampling_preflight.json"
+    / "g8_sampling_preflight_v2.json"
 )
 
 N_PROMPTS = 256
@@ -371,6 +371,7 @@ def main():
         inputs = tokenizer(
             prompts,
             return_tensors="pt",
+            add_special_tokens=False,
             padding=True,
             truncation=True,
             max_length=MAX_PROMPT_LENGTH,
@@ -827,7 +828,7 @@ def main():
 
     output = {
         "protocol":
-            "clean_grpo_g8_train_only_preflight_v1",
+            "clean_grpo_g8_train_only_preflight_v2",
 
         "split":
             "train",

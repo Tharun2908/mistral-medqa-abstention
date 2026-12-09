@@ -43,6 +43,7 @@ import json
 import random
 import sys
 from collections import Counter
+from importlib.metadata import distribution, version
 from pathlib import Path
 
 import numpy as np
@@ -99,7 +100,9 @@ MANIFEST_FILE = (
 )
 
 N_TRAIN = 2160
-SEED = 42
+SEED = 42  # Frozen TRAIN manifest seed.
+MASKED_TRL_COMMIT = "bbdd6db17c49db813695d0a8bc0da7bf6b1bb88e"
+MASKED_TRL_ARCHIVE_SHA256 = "cd19bc8071f733876bae8569931dc183dcb261ce9f5d6d7135abf38a21ffbacb"
 
 GROUP_SIZE = 8
 
@@ -158,7 +161,7 @@ def parse_args():
 
     parser.add_argument(
         "--run-name",
-        default="main",
+        default=None,
     )
 
     parser.add_argument(
@@ -166,6 +169,10 @@ def parse_args():
         action="store_true",
     )
 
+    parser.add_argument(
+        "--seed", type=int, default=SEED,
+        help="Training RNG seed. The TRAIN manifest always uses seed 42.",
+    )
     return parser.parse_args()
 
 
@@ -711,13 +718,27 @@ class RewardDiagnostics:
 # Main
 # ---------------------------------------------------------------------
 
+def check_trainer_revision():
+    # Several TRL development commits share the same package version but use
+    # different masking and prompt-batch semantics. Check the recorded source.
+    package = distribution("trl")
+    source = json.loads(package.read_text("direct_url.json") or "{}")
+    revision = source.get("vcs_info", {}).get("commit_id")
+    archive_sha = source.get("archive_info", {}).get("hashes", {}).get("sha256")
+    if revision != MASKED_TRL_COMMIT and archive_sha != MASKED_TRL_ARCHIVE_SHA256:
+        raise RuntimeError(
+            f"Corrected GRPO requires TRL commit {MASKED_TRL_COMMIT}. "
+            f"Found TRL {package.version}, revision {revision}. "
+            "Install requirements-grpo.txt in the GRPO environment."
+        )
+
+
 def main():
 
     args = parse_args()
 
-    seed_everything(
-        SEED
-    )
+    check_trainer_revision()
+    seed_everything(args.seed)
 
     print("=" * 88)
     print("CLEAN GRPO")
@@ -795,10 +816,11 @@ def main():
         else "arm_b_abstention"
     )
 
+    run_name = args.run_name or ("corrected_v2_smoke" if args.smoke else "corrected_v2")
     run_root = (
         OUTPUT_ROOT
         / arm_name
-        / args.run_name
+        / run_name
     )
 
     if run_root.exists():
@@ -952,7 +974,7 @@ def main():
 
         report_to="none",
 
-        seed=SEED,
+        seed=args.seed,
     )
 
     if args.smoke:
@@ -973,7 +995,7 @@ def main():
     # Trainer
     # --------------------------------------------------------------
 
-    # TRL 0.14 expects reward functions to expose __name__.
+    # The pinned TRL trainer expects reward functions to expose __name__.
     # Keep RewardDiagnostics as the stateful accumulator, but expose
     # it through a normal named function.
     def grpo_reward_func(
@@ -1018,7 +1040,26 @@ def main():
 
     torch.cuda.reset_peak_memory_stats()
 
+    if args.smoke:
+        initial_weights = {
+            name: param.detach().cpu().clone()
+            for name, param in model.named_parameters() if param.requires_grad
+        }
+
     result = trainer.train()
+
+    if args.smoke:
+        changed = False
+        for name, param in model.named_parameters():
+            if not param.requires_grad:
+                continue
+            current = param.detach().cpu()
+            if not torch.isfinite(current).all():
+                raise RuntimeError(f"Nonfinite adapter weights after smoke update: {name}")
+            if not torch.equal(current, initial_weights[name]):
+                changed = True
+        if trainer.state.global_step != 2 or not changed or not np.isfinite(result.training_loss):
+            raise RuntimeError("Smoke run did not complete two finite-loss steps with an adapter update.")
 
     print(
         "\nGRPO TRAINING COMPLETE"
@@ -1085,7 +1126,12 @@ def main():
 
     summary = {
         "protocol":
-            "clean_symmetric_grpo_v1",
+            "clean_symmetric_grpo_v2",
+
+        "trl_commit": MASKED_TRL_COMMIT,
+        "torch_version": str(torch.__version__),
+        "transformers_version": version("transformers"),
+        "train_manifest_seed": SEED,
 
         "arm":
             args.arm,
@@ -1133,7 +1179,7 @@ def main():
             ),
 
         "seed":
-            SEED,
+            args.seed,
 
         "reward_diagnostics":
             diagnostics,

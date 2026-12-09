@@ -1,0 +1,11 @@
+# Corrected MedQA GRPO training. Install into a venv with the pod's CUDA PyTorch.
+# Upstream attention-mask fix, before TRL changed the units of per-device batch size.
+trl @ https://codeload.github.com/huggingface/trl/tar.gz/bbdd6db17c49db813695d0a8bc0da7bf6b1bb88e#sha256=cd19bc8071f733876bae8569931dc183dcb261ce9f5d6d7135abf38a21ffbacb
+transformers==4.49.0
+accelerate==1.4.0
+peft==0.19.1
+datasets==3.2.0
+numpy==1.26.4
+pyarrow==18.1.0
+sentencepiece
+protobuf

@@ -1,0 +1,418 @@
+{
+  "run": "corrected_v2_seed42",
+  "n_test": 1273,
+  "training_seed": 42,
+  "resampling_unit": "question",
+  "resampling_seed": 20260906,
+  "replicates": 10000,
+  "interval": "nominal percentile 95%",
+  "threshold_source": "frozen DEV",
+  "contrasts": {
+    "A - init | accuracy": {
+      "difference": 0.006284367635506771,
+      "ci95": [
+        -0.0015710919088767206,
+        0.01492537313432829
+      ]
+    },
+    "A - init | confidence_auc": {
+      "difference": -0.006449821158364899,
+      "ci95": [
+        -0.018499230602187854,
+        0.00539445240276561
+      ]
+    },
+    "A - init | margin_auc": {
+      "difference": -0.021912448857514644,
+      "ci95": [
+        -0.03578414174696767,
+        -0.008099596919417142
+      ]
+    },
+    "B - init | accuracy": {
+      "difference": 0.002356637863315081,
+      "ci95": [
+        -0.005498821681068411,
+        0.01021209740769835
+      ]
+    },
+    "B - init | confidence_auc": {
+      "difference": -0.0017947258506791908,
+      "ci95": [
+        -0.013192234745754584,
+        0.009743291356392104
+      ]
+    },
+    "B - init | margin_auc": {
+      "difference": -0.024145452893169828,
+      "ci95": [
+        -0.03739376354691012,
+        -0.011096492755161825
+      ]
+    },
+    "A - B | accuracy": {
+      "difference": 0.00392772977219169,
+      "ci95": [
+        -0.00314218381775333,
+        0.010997643362136711
+      ]
+    },
+    "A - B | confidence_auc": {
+      "difference": -0.004655095307685708,
+      "ci95": [
+        -0.01477914114796279,
+        0.005097836395525469
+      ]
+    },
+    "A - B | margin_auc": {
+      "difference": 0.002233004035655184,
+      "ci95": [
+        -0.007675245676134151,
+        0.012371482119351854
+      ]
+    },
+    "A confidence - B margin | deployment_auc": {
+      "difference": 0.058524596464120116,
+      "ci95": [
+        0.03364209769470061,
+        0.08355899845242237
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.3 | coverage": {
+      "difference": 0.0054988216810683,
+      "ci95": [
+        -0.00392772977219169,
+        0.014925373134328374
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.4 | coverage": {
+      "difference": -0.0023566378633150253,
+      "ci95": [
+        -0.013354281225451736,
+        0.008641005498821686
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.5 | coverage": {
+      "difference": 0.007855459544383325,
+      "ci95": [
+        -0.00314218381775333,
+        0.018853102906520036
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.6 | coverage": {
+      "difference": 0.0070699135899450205,
+      "ci95": [
+        -0.0054988216810683,
+        0.0204241948153967
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.3 | answered_accuracy": {
+      "difference": -0.005724621138953778,
+      "ci95": [
+        -0.024731701831330655,
+        0.012446879906249035
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.4 | answered_accuracy": {
+      "difference": 0.000861002759014462,
+      "ci95": [
+        -0.01638100248965842,
+        0.018553953056623346
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.5 | answered_accuracy": {
+      "difference": -0.000914678879034514,
+      "ci95": [
+        -0.014537046485862026,
+        0.01292093653539228
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.6 | answered_accuracy": {
+      "difference": -0.0019477599738391138,
+      "ci95": [
+        -0.013757928067032573,
+        0.009947805218249697
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.3 | dataset_wrong_rate": {
+      "difference": 0.0023566378633150045,
+      "ci95": [
+        -0.003142183817753337,
+        0.007855459544383346
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.4 | dataset_wrong_rate": {
+      "difference": -0.0007855459544383325,
+      "ci95": [
+        -0.008641005498821686,
+        0.007069913589945007
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.5 | dataset_wrong_rate": {
+      "difference": 0.0023566378633150115,
+      "ci95": [
+        -0.005498821681068342,
+        0.01021209740769835
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.6 | dataset_wrong_rate": {
+      "difference": 0.003142183817753358,
+      "ci95": [
+        -0.004713275726630023,
+        0.010997643362136711
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.3 | utility": {
+      "difference": -0.003220738413197255,
+      "ci95": [
+        -0.017517674783974924,
+        0.010526315789473719
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.4 | utility": {
+      "difference": 0.000706991358994491,
+      "ci95": [
+        -0.017517674783974868,
+        0.01932443047918303
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.5 | utility": {
+      "difference": -0.0015710919088767206,
+      "ci95": [
+        -0.02018853102906515,
+        0.017203456402199502
+      ]
+    },
+    "A_confidence - init_confidence | DEV target 0.6 | utility": {
+      "difference": -0.004477611940298443,
+      "ci95": [
+        -0.024587588373919833,
+        0.015634328358208903
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.3 | coverage": {
+      "difference": 0.004713275726629995,
+      "ci95": [
+        -0.00942655145325999,
+        0.018853102906520036
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.4 | coverage": {
+      "difference": 0.00628436763550666,
+      "ci95": [
+        -0.008641005498821686,
+        0.02120974076983506
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.5 | coverage": {
+      "difference": 0.011783189316575016,
+      "ci95": [
+        -0.003927729772191635,
+        0.027494108405341666
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.6 | coverage": {
+      "difference": -0.01021209740769835,
+      "ci95": [
+        -0.02435192458758839,
+        0.00392772977219169
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.3 | answered_accuracy": {
+      "difference": -0.01305706795724948,
+      "ci95": [
+        -0.03867417183528117,
+        0.012616997559798764
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.4 | answered_accuracy": {
+      "difference": -0.03111368289860239,
+      "ci95": [
+        -0.05233875141240954,
+        -0.010084901034874465
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.5 | answered_accuracy": {
+      "difference": -0.02731781237084996,
+      "ci95": [
+        -0.04461501456847829,
+        -0.010058476520148999
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.6 | answered_accuracy": {
+      "difference": -0.004336619968481559,
+      "ci95": [
+        -0.017897550354872813,
+        0.00938515549418969
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.3 | dataset_wrong_rate": {
+      "difference": 0.004713275726630009,
+      "ci95": [
+        -0.0039277297721916765,
+        0.013354281225451688
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.4 | dataset_wrong_rate": {
+      "difference": 0.013354281225451695,
+      "ci95": [
+        0.003927729772191663,
+        0.02356637863315003
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.5 | dataset_wrong_rate": {
+      "difference": 0.01649646504320504,
+      "ci95": [
+        0.007069913589944993,
+        0.02670856245090336
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.6 | dataset_wrong_rate": {
+      "difference": -0.0007855459544383325,
+      "ci95": [
+        -0.01021209740769835,
+        0.008641005498821686
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.3 | utility": {
+      "difference": -0.010840534171249028,
+      "ci95": [
+        -0.03213079340141405,
+        0.01021209740769835
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.4 | utility": {
+      "difference": -0.03566378633150036,
+      "ci95": [
+        -0.05993715632364496,
+        -0.011547525530243574
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.5 | utility": {
+      "difference": -0.04124116260801258,
+      "ci95": [
+        -0.06661429693637075,
+        -0.016417910447761253
+      ]
+    },
+    "B_margin - init_margin | DEV target 0.6 | utility": {
+      "difference": -0.0047918303220738645,
+      "ci95": [
+        -0.028829536527886838,
+        0.01956205813040058
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.3 | coverage": {
+      "difference": -0.0054988216810683554,
+      "ci95": [
+        -0.03220738413197172,
+        0.02120974076983506
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.4 | coverage": {
+      "difference": -0.01649646504320501,
+      "ci95": [
+        -0.04320502749410843,
+        0.010997643362136655
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.5 | coverage": {
+      "difference": -0.030636292223095052,
+      "ci95": [
+        -0.05734485467399841,
+        -0.00392772977219169
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.6 | coverage": {
+      "difference": -0.01335428122545168,
+      "ci95": [
+        -0.03927729772191679,
+        0.01335428122545168
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.3 | answered_accuracy": {
+      "difference": 0.10032190649543271,
+      "ci95": [
+        0.05229888223486855,
+        0.14810138621662472
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.4 | answered_accuracy": {
+      "difference": 0.09575821942264917,
+      "ci95": [
+        0.05910154444219183,
+        0.1325282109906528
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.5 | answered_accuracy": {
+      "difference": 0.0677069277367861,
+      "ci95": [
+        0.0389956920935186,
+        0.0962449721566962
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.6 | answered_accuracy": {
+      "difference": 0.02774122115748323,
+      "ci95": [
+        0.003183569421991012,
+        0.0520517666391002
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.3 | dataset_wrong_rate": {
+      "difference": -0.028279654359780054,
+      "ci95": [
+        -0.043205027494108414,
+        -0.01335428122545168
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.4 | dataset_wrong_rate": {
+      "difference": -0.03927729772191674,
+      "ci95": [
+        -0.055773762765121755,
+        -0.022780832678711713
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.5 | dataset_wrong_rate": {
+      "difference": -0.04006284367635507,
+      "ci95": [
+        -0.056559308719560095,
+        -0.02356637863315003
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.6 | dataset_wrong_rate": {
+      "difference": -0.01963864886095837,
+      "ci95": [
+        -0.03692065985860174,
+        -0.001571091908876665
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.3 | utility": {
+      "difference": 0.08098978790259226,
+      "ci95": [
+        0.042262372348782495,
+        0.11916732128829538
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.4 | utility": {
+      "difference": 0.10628436763550664,
+      "ci95": [
+        0.06590730557737623,
+        0.1466633935585231
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.5 | utility": {
+      "difference": 0.09874312647289868,
+      "ci95": [
+        0.05804988216810681,
+        0.13943440691280437
+      ]
+    },
+    "A_confidence - B_margin | DEV target 0.6 | utility": {
+      "difference": 0.04956794972505896,
+      "ci95": [
+        0.00659858601728208,
+        0.09183228593872736
+      ]
+    }
+  }
+}
